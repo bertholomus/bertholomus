@@ -1,55 +1,90 @@
 # BertholomusAI
 
-**Reproducible distributed LLM inference, quantization research, and evidence-backed deployment recipes for NVIDIA GB10 / DGX Spark systems.**
+**Big open models on hardware you can own.** We serve DeepSeek, GLM, Mistral, Beam, Ling and others on
+NVIDIA DGX Spark (GB10) clusters and on single RTX PRO 6000 cards. We write our own engine families,
+make our own quants and publish every recipe with its measurements.
 
-We publish the receipts that matter: pinned revisions, integrity manifests, exact runtime formulas, bounded capability gates, concurrency/context evidence, restart proof, limitations, licensing, and upstream credits.
+Each recipe pins its exact revisions and hashes, and ships its gate results, its limits and its credits.
 
-## Verified public work
+## Latest (November 2026)
 
-| Project | Topology | Focus | GitHub | Hugging Face |
-|---|---:|---|---|---|
-| DeepSeek-V4.1-Flash-1017 on TensorFold (Zig) | 4× GB10, TP4 | Our 4.0 bpw quant; exact 2-D tensor-parallel split; 1M tokens per request, 16 streams on a 20M-position shared window; vision, structured output, DSML tool calls, DSpark drafting | [Recipe + evidence](https://github.com/bertholomus/deepseek-v4.1-tensorfold-tp4-4xgb10) | [Card](https://huggingface.co/bertholomus/DeepSeek-V4.1-Flash-TensorFold-TP4-4xGB10) · [Weights](https://huggingface.co/bertholomus/DeepSeek-V4.1-Flash-1017-EXL3-4.0bpw) |
-| DeepSeek-V4.1-Flash-1017 on TensorFold (Zig) | 2× GB10, TP2 | Our 2.5 bpw quant sized for two nodes; clean-room `dsv41` family on TensorFold 1.0.12's native engine; 1M window, vision, DSpark drafting | [Recipe + evidence](https://github.com/bertholomus/deepseek-v4.1-tensorfold-tp2-2xgb10) | [Card](https://huggingface.co/bertholomus/DeepSeek-V4.1-Flash-TensorFold-TP2-2xGB10) · [Weights](https://huggingface.co/bertholomus/DeepSeek-V4.1-Flash-1017-EXL3-2.5bpw) |
-| GLM-5.3 (full, 753B) EXL3 3.0 bpw | 4× GB10, TP4 | Our own quant; TensorFold engine branch; 1M context via context parallelism; MTP drafting; KL 0.109 vs BF16 | [Recipe + benchmarks](https://github.com/bertholomus/glm-5.3-tensorfold-tp4-4xgb10) | [Weights](https://huggingface.co/bertholomus/GLM-5.3-EXL3-3.0bpw) |
-| DeepSeek-V4.1-Flash-1017 configuration | 2× GB10, TP2 | Verified `.env` and measured rows for the 1017 update on a third-party 2.9 bpw quant (LibertAIDAI, MIT); GB10 memory notes | [Recipe](https://github.com/bertholomus/deepseek-v4.1-flash-1017-tp2-2xgb10) | — |
-| DeepSeek-V4.1-Flash DSpark | 4× GB10, TP4 | SGLang recipe v1.1.6: measured deviations from upstream, 1M context, 8M-token shared KV pool, systemd lane | [Recipe + evidence](https://github.com/bertholomus/deepseek-v4.1-flash-dspark-tp4-4xgb10) | [Card](https://huggingface.co/bertholomus/DeepSeek-V4.1-Flash-DSpark-TP4-4xGB10-Recipe) |
-| GLM-5.3-Flash NVFP4 | 4× GB10, TP4 | 1M-configured context, FP8 KV, DFlash2, tools, multimodal and long-context gates | [Recipe + evidence](https://github.com/bertholomus/glm-5.3-flash-nvfp4-gb10-tp4) | [Evidence card](https://huggingface.co/bertholomus/GLM-5.3-Flash-NVFP4-4xGB10-TP4) |
-| DeepSeek V4 Flash Graph-8 | 4× GB10, TP4 | Four-node scaling, evidence and release recipe | [Repository](https://github.com/bertholomus/deepseek-v4-flash-0731-dspark-graph8-4xgb10) | [Model card](https://huggingface.co/bertholomus/DeepSeek-V4-Flash-0731-DSpark-Graph8-4xGB10) |
-| DeepSeek V4 Flash Graph-8 | 2× GB10 | Reproducible two-node deployment and benchmarks | [Repository](https://github.com/bertholomus/deepseek-v4-flash-0731-dspark-graph8) | [Model card](https://huggingface.co/bertholomus/DeepSeek-V4-Flash-0731-DSpark-Graph8) |
+- **[spark-attic](https://github.com/bertholomus/spark-attic)** (v0.1.1): about 2 GiB more memory for CUDA on a
+  headless GB10. The driver reserves memory for a display that a headless node never drives. `atticd` lends it to the
+  inference engine, so the KV cache grows with no other change. Replies stay identical and speed stays within
+  noise in vLLM, SGLang and TensorFold. Upstream: [TensorFold #2762](https://github.com/ashhart/TensorFold/pull/2762),
+  [#2763](https://github.com/ashhart/TensorFold/pull/2763), [sparkDash #412](https://github.com/MiaAI-Lab/sparkDash/pull/412).
+- **[GLM-5.3 (full) EXLR8 on four DGX Sparks](https://github.com/bertholomus/glm-5.3-exlr8-4x-spark)** (v2): the
+  [gr8](https://github.com/kindlingai/gr8) engine and exlr8 weights by KindlingAI (Matt Mastracci,
+  [mmastrac](https://github.com/mmastrac), and Chuck, [chuck-ads](https://github.com/chuck-ads) /
+  [adapt-ai-systems](https://github.com/adapt-ai-systems)).
+  Our recipe adds a concurrency dial: 4 chats at once at 95 tok/s total (about 24 each), or one chat with up to
+  864K tokens (with spark-attic on). Our busy guard is merged upstream in [gr8 #516](https://github.com/kindlingai/gr8/pull/516): a
+  request that would evict a live session gets a 429 at once, so agents do not go quiet.
+- **[DeepSeek-V4.1-Flash-1017 on 4× GB10](https://github.com/bertholomus/deepseek-v4.1-tensorfold-tp4-4xgb10)**
+  (v0.3.7): 32 users at once, 290 tok/s total, first token in 0.42 s (was 15.9 s). One stream: 138 tok/s on code.
+- **[DeepSeek-V4.1-Flash-1017 on 2× GB10](https://github.com/bertholomus/deepseek-v4.1-tensorfold-tp2-2xgb10)**
+  (v0.7.5): 32 users at once, 249 tok/s total (was 198). One stream: 114 tok/s on code. 1M-token prompts.
 
-## Our quantizations
+## Recipes
 
-- [GLM-5.3-EXL3-3.0bpw](https://huggingface.co/bertholomus/GLM-5.3-EXL3-3.0bpw): full GLM-5.3 for four GB10 nodes.
-- [DeepSeek-V4.1-Flash-1017-EXL3-4.0bpw](https://huggingface.co/bertholomus/DeepSeek-V4.1-Flash-1017-EXL3-4.0bpw): for four GB10 nodes.
-- [DeepSeek-V4.1-Flash-1017-EXL3-2.5bpw](https://huggingface.co/bertholomus/DeepSeek-V4.1-Flash-1017-EXL3-2.5bpw): sized for two GB10 nodes.
-- [clef-quant](https://github.com/bertholomus/clef-quant) (in development): low-bit Cloudflare Clef 27B for one 24 GB GPU, with calibration-first gates. Nothing published yet.
+| Model | Hardware | Highlights | Recipe | Weights |
+|---|---|---|---|---|
+| DeepSeek-V4.1-Flash-1017 | 4× GB10 | Our TensorFold (Zig) family, exact 4-way split; 1M tokens a request; vision, tool calls, structured output, DSpark drafting | [GitHub](https://github.com/bertholomus/deepseek-v4.1-tensorfold-tp4-4xgb10) | [4.0 bpw](https://huggingface.co/bertholomus/DeepSeek-V4.1-Flash-1017-EXL3-4.0bpw) |
+| DeepSeek-V4.1-Flash-1017 | 2× GB10 | The same family on two nodes; 1M window, vision, DSpark drafting | [GitHub](https://github.com/bertholomus/deepseek-v4.1-tensorfold-tp2-2xgb10) | [2.5 bpw](https://huggingface.co/bertholomus/DeepSeek-V4.1-Flash-1017-EXL3-2.5bpw) |
+| GLM-5.3 (full) EXLR8 | 4× GB10 | KindlingAI's gr8 + exlr8; concurrency dial, busy guard, optional spark-attic, SSD KV store | [GitHub](https://github.com/bertholomus/glm-5.3-exlr8-4x-spark) | [KindlingAI](https://huggingface.co/kindlingai/glm-5.3-exlr8-k2-k3-k4) |
+| Mistral Large 4 (1T) | 4× GB10 | Our `mistral_large4` TensorFold family; the full 1M window on one stream; Mistral's draft head: ~30 tok/s on code | [GitHub](https://github.com/bertholomus/mistral-large-4-tensorfold-tp4-4xgb10) | [2.5 bpw](https://huggingface.co/bertholomus/Mistral-Large-4-1T-A52B-EXL3-2.5bpw) |
+| Beam-1.0 (501B) | 2× GB10 | Our TensorFold `beam` family; 868K-token window; 6–36 % faster than our vLLM lane on six of seven decode rows | [GitHub](https://github.com/bertholomus/beam-1.0-2x-dgx-spark) | [3 bpw](https://huggingface.co/bertholomus/Beam-1.0-501B-A23B-EXL3-3bpw-2xGB10) |
+| Ling-3.1-flash-1019 (560B) | 2× GB10 | Our TensorFold `bailing_v3` family; native 262K window; MTP drafting | [GitHub](https://github.com/bertholomus/ling-3.1-tensorfold-tp2-2xgb10) | [3.03 bpw](https://huggingface.co/bertholomus/Ling-3.1-flash-1019-EXL3-3.03bpw) |
+| Ripple-65B-Preview | 1× RTX PRO 6000 | NVFP4 + calibrated FP8 attention; 218 tok/s one stream on code | [GitHub](https://github.com/bertholomus/ripple-65b-fp8attn-1x-rtx-pro-6000) | [NVFP4/FP8](https://huggingface.co/bertholomus/Ripple-65B-Preview-NVFP4-FP8Attn) |
+| GLM-5.3 (full) | 4× GB10 | Our TensorFold branch; 1M context through context parallelism; KL 0.109 vs BF16 | [GitHub](https://github.com/bertholomus/glm-5.3-tensorfold-tp4-4xgb10) | [3.0 bpw](https://huggingface.co/bertholomus/GLM-5.3-EXL3-3.0bpw) |
 
-## Engine work and upstream contributions
+New on Hugging Face: [Qwen3.8-Flash-Next NVFP4 (GPTQ experts)](https://huggingface.co/bertholomus/Qwen3.8-Flash-Next-NVFP4-GPTQ)
+for one RTX PRO 6000 at the full 262K context, on the stock TensorFold release. Recipe to follow.
 
-- **[TensorFold](https://github.com/bertholomus/TensorFold)** (fork of [ashhart/TensorFold](https://github.com/ashhart/TensorFold)): our DeepSeek-V4.1-Flash family on TensorFold 1.0.12's native Zig engine, branches [`deepseek-v41-zig-tp4`](https://github.com/bertholomus/TensorFold/tree/deepseek-v41-zig-tp4) (four Sparks) and [`deepseek-v41-zig-tp2`](https://github.com/bertholomus/TensorFold/tree/deepseek-v41-zig-tp2) (two Sparks); branch [`glm-dsa-tp4`](https://github.com/bertholomus/TensorFold/tree/glm-dsa-tp4) runs the full GLM-5.3 over four Sparks. The original Python `dsv41` engine stays on [`deepseek-v41-tp2`](https://github.com/bertholomus/TensorFold/tree/deepseek-v41-tp2). Community PRs welcome (thanks [@Blackwellboy](https://github.com/Blackwellboy) for #33 and #34).
-- **[MiaAI-Lab/DeepSeek-v4.1-Flash-DGX-Sparks #10](https://github.com/MiaAI-Lab/DeepSeek-v4.1-Flash-DGX-Sparks/pull/10)**: per-node active InfiniBand HCA detection for TP4 boot on mixed-port fleets.
-- **[NousResearch/hermes-agent #95120](https://github.com/NousResearch/hermes-agent/pull/95120)**: durable Discord thread rename and slash-command sync.
+## Engines and upstream work
 
-## Agent tooling
+- **[TensorFold fork](https://github.com/bertholomus/TensorFold)** of [ashhart/TensorFold](https://github.com/ashhart/TensorFold)
+  by Ash Hart ([ashhart](https://github.com/ashhart)). One branch per model family:
+  [`deepseek-v41-zig-tp4`](https://github.com/bertholomus/TensorFold/tree/deepseek-v41-zig-tp4),
+  [`deepseek-v41-zig-tp2`](https://github.com/bertholomus/TensorFold/tree/deepseek-v41-zig-tp2),
+  [`mistral-large-4-tp4`](https://github.com/bertholomus/TensorFold/tree/mistral-large-4-tp4),
+  [`beam-1.0-tp2`](https://github.com/bertholomus/TensorFold/tree/beam-1.0-tp2),
+  [`ling-3.1-tp2`](https://github.com/bertholomus/TensorFold/tree/ling-3.1-tp2),
+  [`glm-dsa-tp4`](https://github.com/bertholomus/TensorFold/tree/glm-dsa-tp4).
+  Thanks to [Blackwellboy](https://github.com/Blackwellboy) for #33 and #34.
+- **[kindlingai/gr8 #516](https://github.com/kindlingai/gr8/pull/516)** (merged): the busy guard.
+- **[ashhart/TensorFold #2762](https://github.com/ashhart/TensorFold/pull/2762), [#2763](https://github.com/ashhart/TensorFold/pull/2763)**
+  (open): the display carveout as a memory source for TensorFold.
+- **[MiaAI-Lab/sparkDash #412](https://github.com/MiaAI-Lab/sparkDash/pull/412)** (open): a spark-attic card for the dashboard.
+- **[MiaAI-Lab/DeepSeek-v4.1-Flash-DGX-Sparks #10](https://github.com/MiaAI-Lab/DeepSeek-v4.1-Flash-DGX-Sparks/pull/10)**:
+  per-node InfiniBand HCA detection for TP4 boot.
+- **[NousResearch/hermes-agent #95120](https://github.com/NousResearch/hermes-agent/pull/95120)**: durable Discord
+  thread rename and slash-command sync.
 
-- **[dsh-public-plugins](https://github.com/bertholomus/dsh-public-plugins)**: community plugins for DeepSeek Harness (DSH) Desktop: tailnet GUI access, Discord threads as sessions, coordinator threads, calendars, session bridge API, autopilot, decisions inbox, workspace categories and more.
+## Tools
 
-## Publication standard
+- **[dsh-public-plugins](https://github.com/bertholomus/dsh-public-plugins)**: plugins for DeepSeek Harness (DSH)
+  Desktop: Discord threads as sessions, coordinator threads, calendars, a session API, autopilot, a decisions inbox
+  and more.
+- **[infiniquarium-wallpaper](https://github.com/bertholomus/infiniquarium-wallpaper)**: a live, self-running
+  aquarium as your macOS wallpaper, from the [Infiniquarium trial](https://bertholomus.com/trials/infiniquarium/).
 
-- Attribute upstream models, checkpoints, runtimes, kernels, and recipe lineage.
-- Separate configured capability from directly proven capability.
-- Publish machine-readable evidence and known limitations alongside headline results.
-- Never present third-party quantizations as BertholomusAI-created artifacts.
-- Mirror weights only when provenance and redistribution rights are clear.
-- Prefer exact revisions and hashes over mutable tags.
+<details>
+<summary>Earlier recipes</summary>
 
-## Current research direction
+- [DeepSeek-V4.1-Flash DSpark, 4× GB10, SGLang](https://github.com/bertholomus/deepseek-v4.1-flash-dspark-tp4-4xgb10)
+- [DeepSeek-V4.1-Flash-1017 configuration, 2× GB10](https://github.com/bertholomus/deepseek-v4.1-flash-1017-tp2-2xgb10) (third-party 2.9 bpw quant by LibertAIDAI)
+- [GLM-5.3-Flash NVFP4, 4× GB10](https://github.com/bertholomus/glm-5.3-flash-nvfp4-gb10-tp4)
+- [DeepSeek V4 Flash Graph-8, 4× GB10](https://github.com/bertholomus/deepseek-v4-flash-0731-dspark-graph8-4xgb10) and [2× GB10](https://github.com/bertholomus/deepseek-v4-flash-0731-dspark-graph8)
+- [clef-quant](https://github.com/bertholomus/clef-quant) (in development)
 
-- DeepSeek-V4.1-Flash-1017 on TensorFold: faster long-prompt prefill and more concurrent streams on two and four GB10 nodes.
-- Full GLM-5.3 on four GB10 systems: faster prefill and vision for the non-Flash model.
-- New model families and multi-node tensor parallelism for TensorFold on GB10.
-- Full-download quantization workflows with explicit authorship and reproducibility.
-- Speculative decoding, long-context validation, and safe production supervision.
-- Hermes-native local-agent infrastructure.
+</details>
 
-Hugging Face: [huggingface.co/bertholomus](https://huggingface.co/bertholomus) · X: [@bertholomusai](https://x.com/bertholomusai)
+## How we publish
+
+- Every number is our own measurement on the stated hardware, or is marked as someone else's.
+- We credit the model, the weights, the engine and the recipe each build stands on.
+- We never present a third-party quant as ours.
+- We pin exact revisions and hashes, and we list what is not measured yet.
+
+[bertholomus.com](https://bertholomus.com) · [Hugging Face](https://huggingface.co/bertholomus) · X: [@bertholomusai](https://x.com/bertholomusai)
