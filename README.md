@@ -22,6 +22,7 @@ recipes run on. 578 of our pull requests are merged in Tessera.
 | [Qwen4 35B-A3B · k6](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/rtx-pro-6000-1x) | 1× RTX PRO 6000 | 430.9 | 955.0 at 8 | 12,760 | 1M |
 | [Qwen4 35B-A3B · k4](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/mac-studio-256gb) | Mac Studio M5 Ultra, 256 GB | 265.5 | 312.7 at 8 | 4,163 | 1M |
 | [Qwen4 35B-A3B · BF16](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/rtx-pro-6000-1x-bf16) | 1× RTX PRO 6000 | 426.3 | 877.4 at 8 | 18,669 | 1M |
+| [GLM-5.3 · qh322](https://github.com/bertholomus/glm-5.3-exlr8-tessera/tree/main/dgx-spark-4x) | 4× DGX Spark | 67.0 | 74.1 at 2 | 1,544 | 393K |
 | [GLM-5.3 Flash · bit349](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera/tree/main/rtx-pro-6000-2x) | 2× RTX PRO 6000 | 330.0 | 797.9 at 16 | 7,525 | 1M |
 | [GLM-5.3 Flash · bit201](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera/tree/main/rtx-pro-6000-1x) | 1× RTX PRO 6000 | 283.7 | 291.6 at 4 | 5,027 | 524K |
 | [GLM-5.3 Flash · bit349](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera/tree/main/dgx-spark-2x) | 2× DGX Spark | 84.7 | 134.7 at 8 | 2,799 | 1M |
@@ -36,7 +37,7 @@ recipes run on. 578 of our pull requests are merged in Tessera.
 | [Qwen4 35B-A3B · BF16](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/dgx-spark-1x-bf16) | 1× DGX Spark | – | – | – | 1M |
 | [Qwen4 35B-A3B · BF16](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/mac-studio-256gb-bf16) | Mac Studio M5 Ultra, 256 GB | – | – | – | 1M |
 
-One session is code; each recipe also lists prose and structured output. A dash means we have not measured it yet.
+One session is code; each recipe also lists prose and structured output. A dash means we have not measured it yet. Use GLM-5.3 on four Sparks for text: it often misreads pictures.
 
 ## More Kindling recipes
 
