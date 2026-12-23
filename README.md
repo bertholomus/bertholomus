@@ -21,6 +21,7 @@ recipes run on. 578 of our pull requests are merged in Tessera.
 | [Qwen4 35B-A3B · k4](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/dgx-spark-2x) | 2× DGX Spark | 226.4 | 571.8 at 8 | 7,646 | 1M |
 | [Qwen4 35B-A3B · k6](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/rtx-pro-6000-1x) | 1× RTX PRO 6000 | 430.9 | 955.0 at 8 | 12,760 | 1M |
 | [Qwen4 35B-A3B · k4](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/mac-studio-256gb) | Mac Studio M5 Ultra, 256 GB | 265.5 | 312.7 at 8 | 4,163 | 1M |
+| [Qwen4 35B-A3B · BF16](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/rtx-pro-6000-1x-bf16) | 1× RTX PRO 6000 | 426.3 | 877.4 at 8 | 18,669 | 1M |
 | [GLM-5.3 Flash · bit349](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera/tree/main/rtx-pro-6000-2x) | 2× RTX PRO 6000 | 330.0 | 797.9 at 16 | 7,525 | 1M |
 | [GLM-5.3 Flash · bit349](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera/tree/main/dgx-spark-2x) | 2× DGX Spark | 84.7 | 134.7 at 8 | 2,799 | 1M |
 | [GLM-5.3 Flash · bit201](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera/tree/main/dgx-spark-1x) | 1× DGX Spark | 71.4 | 110.6 at 8 | 1,870 | 1M |
@@ -32,7 +33,6 @@ recipes run on. 578 of our pull requests are merged in Tessera.
 | [Mistral 5 Nano · k2](https://github.com/bertholomus/mistral-5-nano-exlr8-tessera/tree/main/mac-studio-256gb) | Mac Studio M5 Ultra, 256 GB | 157.6 | 382.8 at 8 | 4,499 | 1M |
 | [Inkling 2 Mini · bit225](https://github.com/bertholomus/inkling-2-mini-exlr8-tessera/tree/main/dgx-spark-1x) | 1× DGX Spark | 168.5 | 362.6 at 8 | 3,912 | 1M |
 | [Qwen4 35B-A3B · BF16](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/dgx-spark-1x-bf16) | 1× DGX Spark | – | – | – | 1M |
-| [Qwen4 35B-A3B · BF16](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/rtx-pro-6000-1x-bf16) | 1× RTX PRO 6000 | – | – | – | 1M |
 | [Qwen4 35B-A3B · BF16](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/mac-studio-256gb-bf16) | Mac Studio M5 Ultra, 256 GB | – | – | – | 1M |
 | [GLM-5.3 Flash · bit201](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera/tree/main/rtx-pro-6000-1x) | 1× RTX PRO 6000 | – | – | – | 524K |
 
