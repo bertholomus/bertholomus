@@ -28,6 +28,7 @@ recipes run on. 578 of our pull requests are merged in Tessera.
 | [GLM-5.3 Flash · bit349](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera/tree/main/rtx-pro-6000-2x) | 2× RTX PRO 6000 | 330.0 | 797.9 at 16 | 7,525 | 1M |
 | [GLM-5.3 Flash · bit201](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera/tree/main/rtx-pro-6000-1x) | 1× RTX PRO 6000 | 283.7 | 291.6 at 4 | 5,027 | 524K |
 | [GLM-5.3 Flash · bit349](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera/tree/main/dgx-spark-2x) | 2× DGX Spark | 84.7 | 134.7 at 8 | 2,799 | 1M |
+| [GLM-5.3 Flash · bit429](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera/tree/main/dgx-spark-2x-bit429) | 2× DGX Spark | 77.8 | 105.4 at 6 | 2,644 | 786K |
 | [GLM-5.3 Flash · bit201](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera/tree/main/dgx-spark-1x) | 1× DGX Spark | 71.4 | 110.6 at 8 | 1,870 | 1M |
 | [Hy4 Flash · bit350-v3](https://github.com/bertholomus/hy4-flash-exlr8-tessera/tree/main/rtx-pro-6000-1x) | 1× RTX PRO 6000 | 213.4 | 448.9 at 8 | 4,738 | 1M |
 | [Hy4 Flash · k4](https://github.com/bertholomus/hy4-flash-exlr8-tessera/tree/main/mac-studio-256gb) | Mac Studio M5 Ultra, 256 GB | 100.3 | 155.4 at 8 | 1,464 | 1M |
