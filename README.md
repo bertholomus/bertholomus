@@ -18,7 +18,7 @@ recipes run on. 578 of our pull requests are merged in Tessera.
 | Model | Hardware | 1 session, tok/s | Many sessions, tok/s total | Prefill, tok/s | Context |
 |---|---|--:|--:|--:|--:|
 | [Qwen4 35B-A3B · k6](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/dgx-spark-1x) | 1× DGX Spark | 120.6 | 315.5 at 8 | 4,103 | 1M |
-| [Qwen4 35B-A3B · k4](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/dgx-spark-2x) | 2× DGX Spark | 226.4 | 571.8 at 8 | 7,646 | 1M |
+| [Qwen4 35B-A3B · k6](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/dgx-spark-2x) | 2× DGX Spark | 200.4 | 476.8 at 8 | 7,049 | 1M |
 | [Qwen4 35B-A3B · k6](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/rtx-pro-6000-1x) | 1× RTX PRO 6000 | 430.9 | 955.0 at 8 | 12,760 | 1M |
 | [Qwen4 35B-A3B · k4](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/mac-studio-256gb) | Mac Studio M5 Ultra, 256 GB | 265.5 | 312.7 at 8 | 4,163 | 1M |
 | [Qwen4 35B-A3B · BF16](https://github.com/bertholomus/qwen4-35b-exlr8-tessera/tree/main/dgx-spark-1x-bf16) | 1× DGX Spark | 117.2 | 248.1 at 8 | 4,559 | 1M |
