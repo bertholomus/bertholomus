@@ -37,6 +37,7 @@ recipes run on. 578 of our pull requests are merged in Tessera.
 | [Mistral 5 Flash · k3](https://github.com/bertholomus/mistral-5-flash-exlr8-tessera/tree/main/mac-studio-256gb) | Mac Studio M5 Ultra, 256 GB | 57.6 | 123.1 at 8 | 1,222 | 1M |
 | [Mistral 5 Nano · k2](https://github.com/bertholomus/mistral-5-nano-exlr8-tessera/tree/main/mac-studio-256gb) | Mac Studio M5 Ultra, 256 GB | 157.6 | 382.8 at 8 | 4,499 | 1M |
 | [Inkling 2 Mini · bit225](https://github.com/bertholomus/inkling-2-mini-exlr8-tessera/tree/main/dgx-spark-1x) | 1× DGX Spark | 168.5 | 362.6 at 8 | 3,912 | 1M |
+| [Inkling 2 Mini · bit225](https://github.com/bertholomus/inkling-2-mini-exlr8-tessera/tree/main/mac-mini-24gb) | Mac mini M4, 24 GB | 48.7 | 51.4 at 2 | 221 | 262K |
 
 One session is code; each recipe also lists prose and structured output. A dash means we have not measured it yet. Use GLM-5.3 on four Sparks for text: it often misreads pictures.
 
@@ -49,7 +50,7 @@ The two Mac mini recipes run on Tessera, the others on gr8.
 | [GLM-5.3 · bit280](https://github.com/bertholomus/glm-5.3-exlr8-4x-spark) | 4× DGX Spark | 48.08 | 128.62 at 8 | 1,527.7 | 1M |
 | [Hy4 Flash](https://github.com/bertholomus/hy4-flash-exlr8-gr8) | 1× RTX PRO 6000 | 149.1 | 368.4 at 8 | 3,772 | 1M |
 | [GLM-5.3 Flash](https://github.com/bertholomus/glm-5.3-flash-exlr8-gr8-pro6000) | 1× RTX PRO 6000 Max-Q | 162.8 | 145.1 at 4 | 2,879 | 1M |
-| [Inkling 2 Mini · bit225](https://github.com/bertholomus/inkling-2-mini-exlr8-mac24) | Mac mini M4, 24 GB | 35.2 | 40.9 at 4 | 166.7 | 262K |
+| [Inkling 2 Mini · bit225, 4 chats](https://github.com/bertholomus/inkling-2-mini-exlr8-mac24) | Mac mini M4, 24 GB | 35.2 | 40.9 at 4 | 166.7 | 262K |
 | [Qwen3.8 27B · bit235](https://github.com/bertholomus/qwen3.8-27b-exlr8-mac24) | Mac mini M4, 24 GB | 15.27–18.74 | 24.34 at 4 | 53.65 | 262K |
 
 ## TensorFold and SGLang recipes
