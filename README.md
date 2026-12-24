@@ -38,6 +38,7 @@ recipes run on. 578 of our pull requests are merged in Tessera.
 | [Mistral 5 Nano · k2](https://github.com/bertholomus/mistral-5-nano-exlr8-tessera/tree/main/mac-studio-256gb) | Mac Studio M5 Ultra, 256 GB | 157.6 | 382.8 at 8 | 4,499 | 1M |
 | [Inkling 2 Mini · bit225](https://github.com/bertholomus/inkling-2-mini-exlr8-tessera/tree/main/dgx-spark-1x) | 1× DGX Spark | 168.5 | 362.6 at 8 | 3,912 | 1M |
 | [Inkling 2 Mini · bit225](https://github.com/bertholomus/inkling-2-mini-exlr8-tessera/tree/main/mac-mini-24gb) | Mac mini M4, 24 GB | 48.7 | 51.4 at 2 | 221 | 262K |
+| [Inkling 2 Mini · bit325](https://github.com/bertholomus/inkling-2-mini-exlr8-tessera/tree/main/mac-studio-256gb) | Mac Studio M5 Ultra, 256 GB | 225.1 | 327.6 at 8 | 3,427 | 1M |
 
 One session is code; each recipe also lists prose and structured output. A dash means we have not measured it yet. Use GLM-5.3 on four Sparks for text: it often misreads pictures.
 
